@@ -1,0 +1,115 @@
+{
+  "formato": 1,
+  "id": "focaccia-salamoia",
+  "titolo": "Fucking Focaccia",
+  "autore": "",
+  "descrizione": "Focaccia con lievito di birra, tre giri di pieghe e salamoia. Nata per una teglia 25×35: l'impasto si calcola dalla teglia.",
+  "resa": {
+    "nome": "teglia",
+    "nome_plurale": "teglie",
+    "pezzi": 1,
+    "teglia": {
+      "g_per_cm2": 0.8469,
+      "forma": "rettangolare",
+      "lati_cm": [25, 35],
+      "diametro_cm": 28,
+      "suggerite": [
+        { "nome": "25×35", "forma": "rettangolare", "lati_cm": [25, 35] },
+        { "nome": "30×40", "forma": "rettangolare", "lati_cm": [30, 40] },
+        { "nome": "Tonda Ø 28", "forma": "tonda", "diametro_cm": 28 },
+        { "nome": "Tonda Ø 32", "forma": "tonda", "diametro_cm": 32 }
+      ]
+    }
+  },
+  "ingredienti": [
+    { "id": "farina", "nome": "Farina di media forza", "qta": 400, "unita": "g" },
+    { "id": "acqua", "nome": "Acqua a temperatura ambiente", "qta": 280, "unita": "g" },
+    { "id": "acquasale", "nome": "Acqua da unire al sale (1 cucchiaio e mezzo)", "qta": 20, "unita": "g" },
+    { "id": "lievito", "nome": "Lievito di birra", "qta": 9, "unita": "g" },
+    { "id": "sale", "nome": "Sale", "qta": 12, "unita": "g" },
+    { "id": "olio", "nome": "Olio extravergine", "qta": 20, "unita": "g" },
+    { "id": "semola", "nome": "Semola di grano duro o farina da polenta", "qta": 0, "unita": "q.b.", "gruppo": "Per la teglia" },
+    { "id": "olio-sal", "nome": "Olio extravergine", "qta": 50, "unita": "g", "gruppo": "Salamoia" },
+    { "id": "acqua-sal", "nome": "Acqua", "qta": 30, "unita": "g", "gruppo": "Salamoia" },
+    { "id": "sale-sal", "nome": "Sale", "qta": 0, "unita": "q.b.", "gruppo": "Salamoia" },
+    { "id": "fiocchi", "nome": "Sale in fiocchi", "qta": 0, "unita": "q.b.", "gruppo": "Salamoia" }
+  ],
+  "varianti": [
+    {
+      "id": "secco",
+      "nome": "Lievito secco",
+      "modifiche": { "lievito": 3 },
+      "nota": "Con il lievito secco la quantità è un terzo di quella del fresco."
+    }
+  ],
+  "fasi": [
+    {
+      "id": "impasto",
+      "nome": "Impasto grezzo e riposo",
+      "durata_min": 20,
+      "nota": "Farina in una ciotola, mescola per ossigenarla. Fontana al centro, sbriciola il lievito e aggiungi l'acqua. Lavora con le mani finché la farina è assorbita, copri e lascia riposare 15 minuti. È normale che sia molto grezzo."
+    },
+    {
+      "id": "sale",
+      "nome": "Sale e riposo",
+      "durata_min": 20,
+      "nota": "Unisci il sale con il cucchiaio e mezzo d'acqua e fallo assorbire spremendo tra le dita e bucando l'impasto con le mani. Copri e lascia riposare 15 minuti."
+    },
+    {
+      "id": "olio",
+      "nome": "Olio e riposo",
+      "durata_min": 20,
+      "nota": "Aggiungi l'olio e fallo assorbire come il sale. Riposo 15 minuti. Se è ancora ruvido e poco omogeneo è normale."
+    },
+    {
+      "id": "pieghe1",
+      "nome": "Primo giro di pieghe",
+      "durata_min": 40,
+      "nota": "Pieghe, poi 40 minuti di riposo coperto. Le pieghe danno forza e rendono l'impasto liscio e omogeneo."
+    },
+    {
+      "id": "pieghe2",
+      "nome": "Secondo giro di pieghe",
+      "durata_min": 40,
+      "nota": "Pieghe, poi altri 40 minuti di riposo coperto."
+    },
+    {
+      "id": "pieghe3",
+      "nome": "Terzo giro di pieghe e in teglia",
+      "durata_min": 10,
+      "nota": "Ultimo giro di pieghe, poi in teglia ben oliata e spolverata di semola o farina da polenta."
+    },
+    {
+      "id": "lievitazione",
+      "nome": "Lievitazione in teglia",
+      "durata_min": 90,
+      "nota": "Coperta, circa un'ora e mezza: deve raddoppiare di volume."
+    },
+    {
+      "id": "stesura",
+      "nome": "Stesura",
+      "durata_min": 10,
+      "nota": "Tira delicatamente l'impasto fino ai bordi della teglia."
+    },
+    {
+      "id": "seconda",
+      "nome": "Seconda lievitazione (facoltativa)",
+      "durata_min": 30,
+      "nota": "Coperta, circa mezz'ora, per una focaccia più alta. Per una focaccia bassa e croccante porta la durata a 0 e passa subito alla cottura."
+    },
+    {
+      "id": "forno",
+      "nome": "Forno e salamoia",
+      "durata_min": 30,
+      "sovrapponi_min": 30,
+      "nota": "Preriscalda il forno a 220° ventilato. Intanto emulsiona acqua, olio e sale della salamoia con il frullatore a immersione: probabilmente andrà rifrullata poco prima di usarla."
+    },
+    {
+      "id": "cottura",
+      "nome": "Buchi, salamoia e cottura",
+      "durata_min": 30,
+      "nota": "Affonda la punta delle dita nell'impasto per fare i buchi, versa la salamoia e il sale in fiocchi. Forno ventilato a 220° per circa 25–30 minuti. Ottima tiepida."
+    }
+  ],
+  "note": "La quantità d'impasto si calcola dalla teglia, con la stessa proporzione della 25×35 originale (circa 0,85 g per cm²). Il cucchiaio e mezzo d'acqua per il sale è stimato in 20 g."
+}
