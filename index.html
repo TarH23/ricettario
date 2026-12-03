@@ -135,8 +135,29 @@ h2{font:600 22px/1.2 var(--serif);margin:36px 0 12px}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:20;max-width:90vw;opacity:0;transition:opacity .2s}
 .toast.on{opacity:1}
+.toast{pointer-events:none}
+body.con-timer .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 .nascosto{display:none}
+.fase.fatta .nome{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.fase.fatta .ora{color:var(--muted)}
+.fase.fatta::before{background:var(--olive);border-color:var(--olive)}
+.fase.corrente .nome{color:var(--crust)}
+.fase.corrente::before{box-shadow:0 0 0 4px var(--olive-soft);border-color:var(--olive)}
+.titfase{display:flex;align-items:flex-start;gap:10px}
+.spunta-fase{flex:none;width:30px;height:30px;margin-top:-1px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--on-olive);cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+.spunta-fase[aria-pressed="true"]{background:var(--olive);border-color:var(--olive)}
+.avvia{margin-top:8px}
+.ingr tr.gruppo td{border-bottom:0;padding-top:18px;font:600 15px/1.2 var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ingr .qb{display:inline-block;width:92px;text-align:right;padding:7px 8px;color:var(--muted)}
+.cronometro{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.cronometro .dentro{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.cronometro .info{flex:1;min-width:0}
+.cronometro .cf{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cronometro .tempo{font:600 28px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.cronometro.scaduto .tempo{color:var(--danger)}
+.cronometro .btn{padding:9px 12px}
+body.con-timer main{padding-bottom:120px}
 [hidden]{display:none!important}
 .teglia{margin-top:16px}
 .dimensioni{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted)}
@@ -158,7 +179,7 @@ h2{font:600 22px/1.2 var(--serif);margin:36px 0 12px}
 <script>
 "use strict";
 // Copia di sicurezza delle ricette predefinite: usata solo se la cartella ricette/ non si può leggere.
-const FALLBACK = /*FALLBACK*/[{"formato": 1, "id": "pane-semplice-fabio", "titolo": "Pane semplice di Fabio", "autore": "Fabio Franco, La Casa del Lievito", "descrizione": "Lievito madre semisolido al 75%, idratazione 70%. Farina W260–340.", "resa": {"nome": "pane", "nome_plurale": "pani", "pezzi": 2, "peso_pezzo_g": 750, "pesi_suggeriti": [750, 1200]}, "ingredienti": [{"id": "farina", "nome": "Farina W260/340", "qta": 1000, "unita": "g"}, {"id": "lievito", "nome": "Lievito madre semisolido", "qta": 250, "unita": "g"}, {"id": "acqua1", "nome": "Acqua (autolisi)", "qta": 650, "unita": "g"}, {"id": "acqua2", "nome": "Acqua (seconda dose)", "qta": 50, "unita": "g"}, {"id": "sale", "nome": "Sale", "qta": 20, "unita": "g"}, {"id": "olio", "nome": "Olio extravergine", "qta": 40, "unita": "g"}], "varianti": [{"id": "idr80", "nome": "Idratazione 80%", "modifiche": {"acqua2": 150}, "nota": "Solo se la farina lo regge: alveolatura più aperta, ma impasto più difficile da lavorare e maneggiare."}], "fasi": [{"id": "rinfresco", "nome": "Rinfresco del lievito madre", "durata_min": 210, "nota": "Lievito più che raddoppiato dal frigo, rinfresco 1:1:0,75. Segna il livello e usalo al raddoppio (3 h – 3 h 30' a 28°; più tempo se fa più fresco). Lievito liquido: rinfresco 1:1:1, pronto tra +50% e il raddoppio. Senza madre: pre-impasto con 200 g di farina, 150 g d'acqua a 25° e 2 g di lievito compresso, pronto tra il doppio e il triplo (3–4 h a 28°)."}, {"id": "autolisi", "nome": "Autolisi", "durata_min": 45, "sovrapponi_min": 45, "nota": "Farina e acqua dell'autolisi, 30–60 minuti. Si avvia mentre il lievito finisce di crescere."}, {"id": "impasto", "nome": "Impasto", "durata_min": 20, "nota": "Aggiungi il lievito e impasta. Formato il glutine: il sale, poi a poco a poco la seconda dose d'acqua, infine l'olio."}, {"id": "lievitazione", "nome": "Lievitazione in massa", "durata_min": 240, "nota": "Contenitore oliato, segna il livello. Quando si è alzato di qualche millimetro, una piega di rinforzo. Fermati a +80% di volume, poco prima del raddoppio. Se il frigo non sta a 4°, fermati a +50–60%."}, {"id": "preforma", "nome": "Divisione e pre-forma", "durata_min": 30, "nota": "Rovescia sul piano, dividi nelle pezzature e dai una pre-forma. Riposo 30 minuti."}, {"id": "formatura", "nome": "Formatura", "durata_min": 10, "nota": "Forma e metti nei cestini con la parte aperta verso l'alto. Subito in frigo, coperto."}, {"id": "frigo", "nome": "Notte in frigo a 4°", "durata_min": 600, "nota": "Il frigo deve stare a 4°, altrimenti il pane rischia di andare fuori lievitazione."}, {"id": "controllo", "nome": "Controllo della lievitazione", "durata_min": 15, "nota": "Deve essere leggermente gonfio ma non troppo cresciuto. Valuta se infornare subito o aspettare che completi la lievitazione: pronto da cuocere è circa il doppio del volume uscito dall'impastatrice."}, {"id": "cottura", "nome": "Cottura", "durata_min": 60, "durata_per_peso": [[750, 60], [1200, 80]], "nota": "Infarina il fondo, rovescia sulla pala, incidi. Forno statico con un po' di vapore all'inizio: 20' a 250°, 20' a 200°, 20' a 160°, sportello socchiuso negli ultimi 10'. Tempi per pezzi da 750 g; da 1200 g circa 80' in tutto."}], "note": "Seguire il volume, non l'orologio: i tempi di lievitazione sono indicativi. 100 g di madre semisolido si possono sostituire con 100 g di madre liquido o solido senza altre modifiche."}, {"formato": 1, "id": "pane-semi-senza-impasto", "titolo": "Pane con semi senza impasto", "autore": "Fabio Franco, La Casa del Lievito", "descrizione": "Niente impastatrice: solo pieghe in ciotola. Lievito madre semisolido al 75%, idratazione 75%, farina W340 e integrale, semi di lino e girasole.", "resa": {"nome": "pane", "nome_plurale": "pani", "pezzi": 1, "peso_pezzo_g": 1200, "pesi_suggeriti": [750, 1200]}, "ingredienti": [{"id": "farina", "nome": "Farina W340", "qta": 750, "unita": "g"}, {"id": "integrale", "nome": "Farina integrale", "qta": 250, "unita": "g"}, {"id": "lievito", "nome": "Lievito madre semisolido", "qta": 250, "unita": "g"}, {"id": "acqua", "nome": "Acqua", "qta": 750, "unita": "g"}, {"id": "sale", "nome": "Sale", "qta": 25, "unita": "g"}, {"id": "semi", "nome": "Semi di lino e girasole", "qta": 100, "unita": "g"}, {"id": "acquasemi", "nome": "Acqua per i semi", "qta": 100, "unita": "g"}], "varianti": [{"id": "idr80", "nome": "Idratazione 80%", "modifiche": {"acqua": 800}, "nota": "Solo con farine forti e assorbenti: l'impasto diventa più morbido e più difficile da maneggiare."}], "fasi": [{"id": "rinfresco", "nome": "Rinfresco del lievito madre", "durata_min": 210, "nota": "Lievito più che raddoppiato dal frigo, rinfresco 1:1:0,75. Segna il livello e usalo al raddoppio (3 h – 3 h 30' a 28°). Lievito liquido: rinfresco 1:1:1, pronto tra +50% e il raddoppio. Senza madre: prefermento con 200 g di farina, 150 g d'acqua a 25° e 2 g di lievito compresso, pronto tra il doppio e il triplo (3–4 h a 28°); ne serve la stessa quantità."}, {"id": "semi", "nome": "Tostatura dei semi", "durata_min": 20, "sovrapponi_min": 150, "nota": "Padellino antiaderente con coperchio, fiamma bassa, mescola spesso. Quando scoppiettano spegni, versa l'acqua per i semi, copri e lascia raffreddare del tutto: vanno usati freddi. Meglio 70% lino e 30% girasole. Si possono preparare anche la sera prima e tenere in frigo."}, {"id": "miscelazione", "nome": "Miscelazione e riposo", "durata_min": 30, "nota": "Sciogli il lievito con una frusta in poca acqua, poi aggiungi il resto a poco a poco. Unisci farine, sale e semi e mescola con una spatola solo finché non resta farina asciutta: non serve impastare. Copri e lascia riposare 30 minuti."}, {"id": "pieghe1", "nome": "Prima serie di pieghe", "durata_min": 30, "nota": "Mani bagnate: solleva i bordi e ripiegali verso il centro lungo tutta la circonferenza. Capovolgi con la chiusura sotto, copri e lascia riposare."}, {"id": "pieghe2", "nome": "Seconda serie di pieghe", "durata_min": 30, "nota": "Come la prima, poi copri."}, {"id": "pieghe3", "nome": "Terza serie di pieghe", "durata_min": 30, "nota": "Come la prima, poi copri."}, {"id": "pieghe4", "nome": "Quarta serie di pieghe", "durata_min": 10, "nota": "Prova del velo: allargando un pezzetto con le mani bagnate deve diventare sottile e quasi trasparente senza rompersi. Trasferisci in un contenitore graduato ben oliato e segna il livello."}, {"id": "massa", "nome": "Lievitazione in massa", "durata_min": 140, "nota": "Al primo aumento di volume leggero ma ben visibile, estrai l'impasto, fai una piega di rinforzo e rimettilo nel contenitore. Prosegui fino a +60% rispetto al livello segnato. Con alcune farine conviene fermarsi prima."}, {"id": "preforma", "nome": "Preforma", "durata_min": 30, "nota": "Rovescia sul piano, dividi se serve e fai la preforma. Copri e lascia riposare 30 minuti."}, {"id": "formatura", "nome": "Formatura", "durata_min": 10, "nota": "Piano con pochissima semola, parte di sotto verso l'alto. Allarga a quadrato senza schiacciare, ripiega i due angoli superiori e porta giù la punta (per un filone più corto ripiega anche i lati). Arrotola verso il basso con buona tensione, salda la chiusura, rotola nella semola e metti nel cestino con la chiusura in alto. Coperto, subito in frigo."}, {"id": "frigo", "nome": "Notte in frigo a 4°", "durata_min": 900, "nota": "Il frigo deve stare davvero a 4°. Se non ci riesce: un paio d'ore in frigo, poi 30 minuti in congelatore e cottura in giornata. Oppure lievitazione finale a temperatura ambiente e cottura in giornata, ma il pane sarà più difficile da incidere."}, {"id": "forno", "nome": "Accensione del forno", "durata_min": 45, "sovrapponi_min": 30, "nota": "Forno statico ben preriscaldato a 250°, con la pietra refrattaria (o la pentola in ghisa) e un pentolino metallico vuoto per il vapore."}, {"id": "controllo", "nome": "Controllo della lievitazione", "durata_min": 15, "nota": "Il volume non dovrebbe superare circa il doppio di quello a inizio lievitazione in massa. Se è cresciuto poco, lascialo un po' a temperatura ambiente; se è troppo sviluppato, la prossima volta forma prima del +60%.", "sovrapponi_min": 15}, {"id": "cottura", "nome": "Cottura", "durata_min": 55, "durata_per_peso": [[750, 55], [1200, 75]], "nota": "Infarina il fondo, rovescia sulla pala e incidi con decisione. Al momento di infornare versa 60–80 g d'acqua nel pentolino caldo. 20' a 250°, 20' a 200°, poi 160° fino a fine cottura, con lo sportello socchiuso negli ultimi 10'. Circa 50–60' per 750 g, 70–80' per 1200 g. In pentola: i primi 20' con il coperchio. È cotto se il fondo suona vuoto; perde il 15–20% del peso."}], "note": "Gli orari sono indicativi e pensati per un ambiente a circa 28°: conta il volume dell'impasto, non l'orologio. Dopo la cottura lascia raffreddare su una griglia, scoperto, da mattina a sera; per tagliarlo caldo usa un coltello dentato con la lama bagnata. 100 g di madre semisolido si possono sostituire con 100 g di madre liquido o solido."}, {"formato": 1, "id": "focaccia-in-teglia", "titolo": "Focaccia in teglia", "autore": "", "descrizione": "Con lievito di birra, farina 0 W270. L'impasto si calcola dalla teglia: lato × lato : 2 = grammi di pasta.", "resa": {"nome": "teglia", "nome_plurale": "teglie", "pezzi": 1, "teglia": {"g_per_cm2": 0.5, "forma": "rettangolare", "lati_cm": [30, 40], "diametro_cm": 28, "suggerite": [{"nome": "30×40", "forma": "rettangolare", "lati_cm": [30, 40]}, {"nome": "25×35", "forma": "rettangolare", "lati_cm": [25, 35]}, {"nome": "Tonda Ø 28", "forma": "tonda", "diametro_cm": 28}, {"nome": "Tonda Ø 32", "forma": "tonda", "diametro_cm": 32}]}}, "ingredienti": [{"id": "farina", "nome": "Farina 0 (W270, P/L 0,5, 13% proteine)", "qta": 500, "unita": "g"}, {"id": "lievito", "nome": "Lievito di birra fresco", "qta": 5, "unita": "g"}, {"id": "acqua", "nome": "Acqua fredda", "qta": 280, "unita": "g"}, {"id": "olio", "nome": "Olio extravergine di oliva", "qta": 50, "unita": "g"}, {"id": "sale", "nome": "Sale", "qta": 11, "unita": "g"}], "fasi": [{"id": "miscelazione", "nome": "Prima miscelazione e riposo", "durata_min": 15, "nota": "Farina in una ciotola, versa l'acqua tenendone da parte circa 20 g (il 7% dell'acqua) e impasta grossolanamente per qualche minuto. Riposo 10 minuti."}, {"id": "lievito", "nome": "Impasto con il lievito", "durata_min": 15, "nota": "Unisci il lievito spezzettato e lavora per circa un quarto d'ora, finché la massa è omogenea."}, {"id": "sale-olio", "nome": "Sale, acqua restante e olio", "durata_min": 15, "nota": "Incorpora il sale e l'acqua tenuta da parte e impasta per 10 minuti. Infine aggiungi l'olio e lavora finché non è assorbito."}, {"id": "lievitazione", "nome": "Lievitazione in ciotola", "durata_min": 120, "nota": "Ciotola leggermente oliata, a 22–24°, per un paio d'ore."}, {"id": "panetti", "nome": "Divisione in panetti", "durata_min": 10, "nota": "Dividi in panetti secondo la teglia (lato × lato : 2 = grammi di pasta) e ripiegali su se stessi fino a palline lisce e setose."}, {"id": "riposo-panetti", "nome": "Riposo dei panetti", "durata_min": 60, "nota": "A temperatura ambiente, circa un'ora."}, {"id": "stesura", "nome": "Stesura in teglia", "durata_min": 15, "nota": "Con le mani unte d'olio stendi fino ai bordi della teglia. Se l'impasto si ritira, fermati 10–15 minuti e poi riprendi."}, {"id": "riposo-teglia", "nome": "Riposo in teglia", "durata_min": 30, "nota": "Circa mezz'ora."}, {"id": "forno", "nome": "Accensione del forno", "durata_min": 30, "sovrapponi_min": 30, "nota": "Forno statico a 240°."}, {"id": "cottura", "nome": "Condimento e cottura", "durata_min": 20, "nota": "Condisci a piacere e cuoci in forno statico a 240°. La ricetta non indica il tempo: questo è solo un punto di partenza, regolalo sulla doratura."}], "note": "L'acqua è al 56% della farina. Per calcolare l'impasto di una teglia: lato × lato (in cm) diviso 2 = grammi di pasta."}]/*FINE*/;
+const FALLBACK = /*FALLBACK*/[{"formato": 1, "id": "pane-semplice-fabio", "titolo": "Pane semplice di Fabio", "autore": "Fabio Franco, La Casa del Lievito", "descrizione": "Lievito madre semisolido al 75%, idratazione 70%. Farina W260–340.", "resa": {"nome": "pane", "nome_plurale": "pani", "pezzi": 2, "peso_pezzo_g": 750, "pesi_suggeriti": [750, 1200]}, "ingredienti": [{"id": "farina", "nome": "Farina W260/340", "qta": 1000, "unita": "g"}, {"id": "lievito", "nome": "Lievito madre semisolido", "qta": 250, "unita": "g"}, {"id": "acqua1", "nome": "Acqua (autolisi)", "qta": 650, "unita": "g"}, {"id": "acqua2", "nome": "Acqua (seconda dose)", "qta": 50, "unita": "g"}, {"id": "sale", "nome": "Sale", "qta": 20, "unita": "g"}, {"id": "olio", "nome": "Olio extravergine", "qta": 40, "unita": "g"}], "varianti": [{"id": "idr80", "nome": "Idratazione 80%", "modifiche": {"acqua2": 150}, "nota": "Solo se la farina lo regge: alveolatura più aperta, ma impasto più difficile da lavorare e maneggiare."}], "fasi": [{"id": "rinfresco", "nome": "Rinfresco del lievito madre", "durata_min": 210, "nota": "Lievito più che raddoppiato dal frigo, rinfresco 1:1:0,75. Segna il livello e usalo al raddoppio (3 h – 3 h 30' a 28°; più tempo se fa più fresco). Lievito liquido: rinfresco 1:1:1, pronto tra +50% e il raddoppio. Senza madre: pre-impasto con 200 g di farina, 150 g d'acqua a 25° e 2 g di lievito compresso, pronto tra il doppio e il triplo (3–4 h a 28°)."}, {"id": "autolisi", "nome": "Autolisi", "durata_min": 45, "sovrapponi_min": 45, "nota": "Farina e acqua dell'autolisi, 30–60 minuti. Si avvia mentre il lievito finisce di crescere."}, {"id": "impasto", "nome": "Impasto", "durata_min": 20, "nota": "Aggiungi il lievito e impasta. Formato il glutine: il sale, poi a poco a poco la seconda dose d'acqua, infine l'olio."}, {"id": "lievitazione", "nome": "Lievitazione in massa", "durata_min": 240, "nota": "Contenitore oliato, segna il livello. Quando si è alzato di qualche millimetro, una piega di rinforzo. Fermati a +80% di volume, poco prima del raddoppio. Se il frigo non sta a 4°, fermati a +50–60%."}, {"id": "preforma", "nome": "Divisione e pre-forma", "durata_min": 30, "nota": "Rovescia sul piano, dividi nelle pezzature e dai una pre-forma. Riposo 30 minuti."}, {"id": "formatura", "nome": "Formatura", "durata_min": 10, "nota": "Forma e metti nei cestini con la parte aperta verso l'alto. Subito in frigo, coperto."}, {"id": "frigo", "nome": "Notte in frigo a 4°", "durata_min": 600, "nota": "Il frigo deve stare a 4°, altrimenti il pane rischia di andare fuori lievitazione."}, {"id": "controllo", "nome": "Controllo della lievitazione", "durata_min": 15, "nota": "Deve essere leggermente gonfio ma non troppo cresciuto. Valuta se infornare subito o aspettare che completi la lievitazione: pronto da cuocere è circa il doppio del volume uscito dall'impastatrice."}, {"id": "cottura", "nome": "Cottura", "durata_min": 60, "durata_per_peso": [[750, 60], [1200, 80]], "nota": "Infarina il fondo, rovescia sulla pala, incidi. Forno statico con un po' di vapore all'inizio: 20' a 250°, 20' a 200°, 20' a 160°, sportello socchiuso negli ultimi 10'. Tempi per pezzi da 750 g; da 1200 g circa 80' in tutto."}], "note": "Seguire il volume, non l'orologio: i tempi di lievitazione sono indicativi. 100 g di madre semisolido si possono sostituire con 100 g di madre liquido o solido senza altre modifiche."}, {"formato": 1, "id": "pane-semi-senza-impasto", "titolo": "Pane con semi senza impasto", "autore": "Fabio Franco, La Casa del Lievito", "descrizione": "Niente impastatrice: solo pieghe in ciotola. Lievito madre semisolido al 75%, idratazione 75%, farina W340 e integrale, semi di lino e girasole.", "resa": {"nome": "pane", "nome_plurale": "pani", "pezzi": 1, "peso_pezzo_g": 1200, "pesi_suggeriti": [750, 1200]}, "ingredienti": [{"id": "farina", "nome": "Farina W340", "qta": 750, "unita": "g"}, {"id": "integrale", "nome": "Farina integrale", "qta": 250, "unita": "g"}, {"id": "lievito", "nome": "Lievito madre semisolido", "qta": 250, "unita": "g"}, {"id": "acqua", "nome": "Acqua", "qta": 750, "unita": "g"}, {"id": "sale", "nome": "Sale", "qta": 25, "unita": "g"}, {"id": "semi", "nome": "Semi di lino e girasole", "qta": 100, "unita": "g"}, {"id": "acquasemi", "nome": "Acqua per i semi", "qta": 100, "unita": "g"}], "varianti": [{"id": "idr80", "nome": "Idratazione 80%", "modifiche": {"acqua": 800}, "nota": "Solo con farine forti e assorbenti: l'impasto diventa più morbido e più difficile da maneggiare."}], "fasi": [{"id": "rinfresco", "nome": "Rinfresco del lievito madre", "durata_min": 210, "nota": "Lievito più che raddoppiato dal frigo, rinfresco 1:1:0,75. Segna il livello e usalo al raddoppio (3 h – 3 h 30' a 28°). Lievito liquido: rinfresco 1:1:1, pronto tra +50% e il raddoppio. Senza madre: prefermento con 200 g di farina, 150 g d'acqua a 25° e 2 g di lievito compresso, pronto tra il doppio e il triplo (3–4 h a 28°); ne serve la stessa quantità."}, {"id": "semi", "nome": "Tostatura dei semi", "durata_min": 20, "sovrapponi_min": 150, "nota": "Padellino antiaderente con coperchio, fiamma bassa, mescola spesso. Quando scoppiettano spegni, versa l'acqua per i semi, copri e lascia raffreddare del tutto: vanno usati freddi. Meglio 70% lino e 30% girasole. Si possono preparare anche la sera prima e tenere in frigo."}, {"id": "miscelazione", "nome": "Miscelazione e riposo", "durata_min": 30, "nota": "Sciogli il lievito con una frusta in poca acqua, poi aggiungi il resto a poco a poco. Unisci farine, sale e semi e mescola con una spatola solo finché non resta farina asciutta: non serve impastare. Copri e lascia riposare 30 minuti."}, {"id": "pieghe1", "nome": "Prima serie di pieghe", "durata_min": 30, "nota": "Mani bagnate: solleva i bordi e ripiegali verso il centro lungo tutta la circonferenza. Capovolgi con la chiusura sotto, copri e lascia riposare."}, {"id": "pieghe2", "nome": "Seconda serie di pieghe", "durata_min": 30, "nota": "Come la prima, poi copri."}, {"id": "pieghe3", "nome": "Terza serie di pieghe", "durata_min": 30, "nota": "Come la prima, poi copri."}, {"id": "pieghe4", "nome": "Quarta serie di pieghe", "durata_min": 10, "nota": "Prova del velo: allargando un pezzetto con le mani bagnate deve diventare sottile e quasi trasparente senza rompersi. Trasferisci in un contenitore graduato ben oliato e segna il livello."}, {"id": "massa", "nome": "Lievitazione in massa", "durata_min": 140, "nota": "Al primo aumento di volume leggero ma ben visibile, estrai l'impasto, fai una piega di rinforzo e rimettilo nel contenitore. Prosegui fino a +60% rispetto al livello segnato. Con alcune farine conviene fermarsi prima."}, {"id": "preforma", "nome": "Preforma", "durata_min": 30, "nota": "Rovescia sul piano, dividi se serve e fai la preforma. Copri e lascia riposare 30 minuti."}, {"id": "formatura", "nome": "Formatura", "durata_min": 10, "nota": "Piano con pochissima semola, parte di sotto verso l'alto. Allarga a quadrato senza schiacciare, ripiega i due angoli superiori e porta giù la punta (per un filone più corto ripiega anche i lati). Arrotola verso il basso con buona tensione, salda la chiusura, rotola nella semola e metti nel cestino con la chiusura in alto. Coperto, subito in frigo."}, {"id": "frigo", "nome": "Notte in frigo a 4°", "durata_min": 900, "nota": "Il frigo deve stare davvero a 4°. Se non ci riesce: un paio d'ore in frigo, poi 30 minuti in congelatore e cottura in giornata. Oppure lievitazione finale a temperatura ambiente e cottura in giornata, ma il pane sarà più difficile da incidere."}, {"id": "forno", "nome": "Accensione del forno", "durata_min": 45, "sovrapponi_min": 30, "nota": "Forno statico ben preriscaldato a 250°, con la pietra refrattaria (o la pentola in ghisa) e un pentolino metallico vuoto per il vapore."}, {"id": "controllo", "nome": "Controllo della lievitazione", "durata_min": 15, "nota": "Il volume non dovrebbe superare circa il doppio di quello a inizio lievitazione in massa. Se è cresciuto poco, lascialo un po' a temperatura ambiente; se è troppo sviluppato, la prossima volta forma prima del +60%.", "sovrapponi_min": 15}, {"id": "cottura", "nome": "Cottura", "durata_min": 55, "durata_per_peso": [[750, 55], [1200, 75]], "nota": "Infarina il fondo, rovescia sulla pala e incidi con decisione. Al momento di infornare versa 60–80 g d'acqua nel pentolino caldo. 20' a 250°, 20' a 200°, poi 160° fino a fine cottura, con lo sportello socchiuso negli ultimi 10'. Circa 50–60' per 750 g, 70–80' per 1200 g. In pentola: i primi 20' con il coperchio. È cotto se il fondo suona vuoto; perde il 15–20% del peso."}], "note": "Gli orari sono indicativi e pensati per un ambiente a circa 28°: conta il volume dell'impasto, non l'orologio. Dopo la cottura lascia raffreddare su una griglia, scoperto, da mattina a sera; per tagliarlo caldo usa un coltello dentato con la lama bagnata. 100 g di madre semisolido si possono sostituire con 100 g di madre liquido o solido."}, {"formato": 1, "id": "focaccia-in-teglia", "titolo": "Focaccia in teglia", "autore": "", "descrizione": "Con lievito di birra, farina 0 W270. L'impasto si calcola dalla teglia: lato × lato : 2 = grammi di pasta.", "resa": {"nome": "teglia", "nome_plurale": "teglie", "pezzi": 1, "teglia": {"g_per_cm2": 0.5, "forma": "rettangolare", "lati_cm": [30, 40], "diametro_cm": 28, "suggerite": [{"nome": "30×40", "forma": "rettangolare", "lati_cm": [30, 40]}, {"nome": "25×35", "forma": "rettangolare", "lati_cm": [25, 35]}, {"nome": "Tonda Ø 28", "forma": "tonda", "diametro_cm": 28}, {"nome": "Tonda Ø 32", "forma": "tonda", "diametro_cm": 32}]}}, "ingredienti": [{"id": "farina", "nome": "Farina 0 (W270, P/L 0,5, 13% proteine)", "qta": 500, "unita": "g"}, {"id": "lievito", "nome": "Lievito di birra fresco", "qta": 5, "unita": "g"}, {"id": "acqua", "nome": "Acqua fredda", "qta": 280, "unita": "g"}, {"id": "olio", "nome": "Olio extravergine di oliva", "qta": 50, "unita": "g"}, {"id": "sale", "nome": "Sale", "qta": 11, "unita": "g"}], "fasi": [{"id": "miscelazione", "nome": "Prima miscelazione e riposo", "durata_min": 15, "nota": "Farina in una ciotola, versa l'acqua tenendone da parte circa 20 g (il 7% dell'acqua) e impasta grossolanamente per qualche minuto. Riposo 10 minuti."}, {"id": "lievito", "nome": "Impasto con il lievito", "durata_min": 15, "nota": "Unisci il lievito spezzettato e lavora per circa un quarto d'ora, finché la massa è omogenea."}, {"id": "sale-olio", "nome": "Sale, acqua restante e olio", "durata_min": 15, "nota": "Incorpora il sale e l'acqua tenuta da parte e impasta per 10 minuti. Infine aggiungi l'olio e lavora finché non è assorbito."}, {"id": "lievitazione", "nome": "Lievitazione in ciotola", "durata_min": 120, "nota": "Ciotola leggermente oliata, a 22–24°, per un paio d'ore."}, {"id": "panetti", "nome": "Divisione in panetti", "durata_min": 10, "nota": "Dividi in panetti secondo la teglia (lato × lato : 2 = grammi di pasta) e ripiegali su se stessi fino a palline lisce e setose."}, {"id": "riposo-panetti", "nome": "Riposo dei panetti", "durata_min": 60, "nota": "A temperatura ambiente, circa un'ora."}, {"id": "stesura", "nome": "Stesura in teglia", "durata_min": 15, "nota": "Con le mani unte d'olio stendi fino ai bordi della teglia. Se l'impasto si ritira, fermati 10–15 minuti e poi riprendi."}, {"id": "riposo-teglia", "nome": "Riposo in teglia", "durata_min": 30, "nota": "Circa mezz'ora."}, {"id": "forno", "nome": "Accensione del forno", "durata_min": 30, "sovrapponi_min": 30, "nota": "Forno statico a 240°."}, {"id": "cottura", "nome": "Condimento e cottura", "durata_min": 20, "nota": "Condisci a piacere e cuoci in forno statico a 240°. La ricetta non indica il tempo: questo è solo un punto di partenza, regolalo sulla doratura."}], "note": "L'acqua è al 56% della farina. Per calcolare l'impasto di una teglia: lato × lato (in cm) diviso 2 = grammi di pasta."}, {"formato": 1, "id": "focaccia-salamoia", "titolo": "Fucking Focaccia", "autore": "", "descrizione": "Focaccia con lievito di birra, tre giri di pieghe e salamoia. Nata per una teglia 25×35: l'impasto si calcola dalla teglia.", "resa": {"nome": "teglia", "nome_plurale": "teglie", "pezzi": 1, "teglia": {"g_per_cm2": 0.8469, "forma": "rettangolare", "lati_cm": [25, 35], "diametro_cm": 28, "suggerite": [{"nome": "25×35", "forma": "rettangolare", "lati_cm": [25, 35]}, {"nome": "30×40", "forma": "rettangolare", "lati_cm": [30, 40]}, {"nome": "Tonda Ø 28", "forma": "tonda", "diametro_cm": 28}, {"nome": "Tonda Ø 32", "forma": "tonda", "diametro_cm": 32}]}}, "ingredienti": [{"id": "farina", "nome": "Farina di media forza", "qta": 400, "unita": "g"}, {"id": "acqua", "nome": "Acqua a temperatura ambiente", "qta": 280, "unita": "g"}, {"id": "acquasale", "nome": "Acqua da unire al sale (1 cucchiaio e mezzo)", "qta": 20, "unita": "g"}, {"id": "lievito", "nome": "Lievito di birra", "qta": 9, "unita": "g"}, {"id": "sale", "nome": "Sale", "qta": 12, "unita": "g"}, {"id": "olio", "nome": "Olio extravergine", "qta": 20, "unita": "g"}, {"id": "semola", "nome": "Semola di grano duro o farina da polenta", "qta": 0, "unita": "q.b.", "gruppo": "Per la teglia"}, {"id": "olio-sal", "nome": "Olio extravergine", "qta": 50, "unita": "g", "gruppo": "Salamoia"}, {"id": "acqua-sal", "nome": "Acqua", "qta": 30, "unita": "g", "gruppo": "Salamoia"}, {"id": "sale-sal", "nome": "Sale", "qta": 0, "unita": "q.b.", "gruppo": "Salamoia"}, {"id": "fiocchi", "nome": "Sale in fiocchi", "qta": 0, "unita": "q.b.", "gruppo": "Salamoia"}], "varianti": [{"id": "secco", "nome": "Lievito secco", "modifiche": {"lievito": 3}, "nota": "Con il lievito secco la quantità è un terzo di quella del fresco."}], "fasi": [{"id": "impasto", "nome": "Impasto grezzo e riposo", "durata_min": 20, "nota": "Farina in una ciotola, mescola per ossigenarla. Fontana al centro, sbriciola il lievito e aggiungi l'acqua. Lavora con le mani finché la farina è assorbita, copri e lascia riposare 15 minuti. È normale che sia molto grezzo."}, {"id": "sale", "nome": "Sale e riposo", "durata_min": 20, "nota": "Unisci il sale con il cucchiaio e mezzo d'acqua e fallo assorbire spremendo tra le dita e bucando l'impasto con le mani. Copri e lascia riposare 15 minuti."}, {"id": "olio", "nome": "Olio e riposo", "durata_min": 20, "nota": "Aggiungi l'olio e fallo assorbire come il sale. Riposo 15 minuti. Se è ancora ruvido e poco omogeneo è normale."}, {"id": "pieghe1", "nome": "Primo giro di pieghe", "durata_min": 40, "nota": "Pieghe, poi 40 minuti di riposo coperto. Le pieghe danno forza e rendono l'impasto liscio e omogeneo."}, {"id": "pieghe2", "nome": "Secondo giro di pieghe", "durata_min": 40, "nota": "Pieghe, poi altri 40 minuti di riposo coperto."}, {"id": "pieghe3", "nome": "Terzo giro di pieghe e in teglia", "durata_min": 10, "nota": "Ultimo giro di pieghe, poi in teglia ben oliata e spolverata di semola o farina da polenta."}, {"id": "lievitazione", "nome": "Lievitazione in teglia", "durata_min": 90, "nota": "Coperta, circa un'ora e mezza: deve raddoppiare di volume."}, {"id": "stesura", "nome": "Stesura", "durata_min": 10, "nota": "Tira delicatamente l'impasto fino ai bordi della teglia."}, {"id": "seconda", "nome": "Seconda lievitazione (facoltativa)", "durata_min": 30, "nota": "Coperta, circa mezz'ora, per una focaccia più alta. Per una focaccia bassa e croccante porta la durata a 0 e passa subito alla cottura."}, {"id": "forno", "nome": "Forno e salamoia", "durata_min": 30, "sovrapponi_min": 30, "nota": "Preriscalda il forno a 220° ventilato. Intanto emulsiona acqua, olio e sale della salamoia con il frullatore a immersione: probabilmente andrà rifrullata poco prima di usarla."}, {"id": "cottura", "nome": "Buchi, salamoia e cottura", "durata_min": 30, "nota": "Affonda la punta delle dita nell'impasto per fare i buchi, versa la salamoia e il sale in fiocchi. Forno ventilato a 220° per circa 25–30 minuti. Ottima tiepida."}], "note": "La quantità d'impasto si calcola dalla teglia, con la stessa proporzione della 25×35 originale (circa 0,85 g per cm²). Il cucchiaio e mezzo d'acqua per il sale è stimato in 20 g."}]/*FINE*/;
 
 const LS_PERS = "ricettario.personali";
 const LS_STATO = "ricettario.stato.";
@@ -198,7 +219,7 @@ function normalizza(r) {
   if (r.resa.teglia) r.resa.peso_pezzo_g = Math.round(areaTeglia(r.resa.teglia) * r.resa.teglia.g_per_cm2);
   const visti = new Set();
   const unico = (base) => { let id = slug(base) || "x", i = 2; while (visti.has(id)) id = slug(base) + "-" + i++; visti.add(id); return id; };
-  r.ingredienti = (r.ingredienti || []).map(g => ({ id: g.id && !visti.has(g.id) ? (visti.add(g.id), g.id) : unico(g.nome), nome: String(g.nome || ""), qta: +g.qta || 0, unita: g.unita || "g" }));
+  r.ingredienti = (r.ingredienti || []).map(g => { const o = { id: g.id && !visti.has(g.id) ? (visti.add(g.id), g.id) : unico(g.nome), nome: String(g.nome || ""), qta: +g.qta || 0, unita: g.unita || "g" }; if (g.gruppo) o.gruppo = String(g.gruppo); return o; });
   visti.clear();
   r.fasi = (r.fasi || []).map(f => {
     const o = { id: f.id && !visti.has(f.id) ? (visti.add(f.id), f.id) : unico(f.nome), nome: String(f.nome || ""), durata_min: Math.max(0, +f.durata_min || 0), nota: f.nota || "" };
@@ -230,7 +251,7 @@ function valida(r) {
   if (!Array.isArray(r.ingredienti)) return "Manca l'elenco degli ingredienti.";
   if (!Array.isArray(r.fasi)) return "Manca l'elenco delle fasi.";
   if (r.formato && r.formato > 1) return "Questo file usa un formato più recente: aggiorna l'app.";
-  for (const g of r.ingredienti) if (!g || !String(g.nome || "").trim() || !isFinite(+g.qta)) return "Ogni ingrediente deve avere nome e quantità.";
+  for (const g of r.ingredienti) if (!g || !String(g.nome || "").trim() || (g.unita !== "q.b." && !isFinite(+g.qta))) return "Ogni ingrediente deve avere nome e quantità.";
   for (const f of r.fasi) if (!f || !String(f.nome || "").trim() || !isFinite(+f.durata_min)) return "Ogni fase deve avere nome e durata in minuti.";
   return "";
 }
@@ -266,6 +287,8 @@ function statoDi(r) {
   if (!(s.peso > 0)) s.peso = r.resa.peso_pezzo_g;
   s.varianti = Array.isArray(s.varianti) ? s.varianti.filter(id => r.varianti.some(v => v.id === id)) : [];
   s.durate = s.durate || {};
+  s.fatte = Array.isArray(s.fatte) ? s.fatte.filter(id => r.fasi.some(f => f.id === id)) : [];
+  if (s.timer && !r.fasi.some(f => f.id === s.timer.id)) s.timer = null;
   if (r.resa.teglia) {
     const t = r.resa.teglia, st = s.teglia || {};
     s.teglia = {
@@ -291,7 +314,7 @@ function qtaBase(r, s) {
   r.varianti.filter(v => s.varianti.includes(v.id)).forEach(v => Object.entries(v.modifiche).forEach(([id, q]) => { if (id in m) m[id] = +q; }));
   return m;
 }
-function totaleBase(r, s) { const m = qtaBase(r, s); return r.ingredienti.filter(g => g.unita === "g").reduce((a, g) => a + m[g.id], 0); }
+function totaleBase(r, s) { const m = qtaBase(r, s); return r.ingredienti.filter(g => g.unita === "g" && !g.gruppo).reduce((a, g) => a + m[g.id], 0); }
 const modoPeso = (r, s) => r.resa.peso_pezzo_g > 0 && totaleBase(r, s) > 0;
 function fattore(r, s) { return modoPeso(r, s) ? s.pezzi * s.peso / totaleBase(r, s) : s.pezzi / r.resa.pezzi_base; }
 function pezziDaFattore(r, s, f) { return modoPeso(r, s) ? f * totaleBase(r, s) / s.peso : f * r.resa.pezzi_base; }
@@ -318,7 +341,9 @@ function pianifica(r, s) {
     cur = Math.max(cur, end);
   });
   const ref = new Date(s.orario);
-  const t0 = isNaN(ref) ? new Date() : (s.ancora === "inizio" ? ref : new Date(ref.getTime() - cur * 60000));
+  let t0 = isNaN(ref) ? new Date() : (s.ancora === "inizio" ? ref : new Date(ref.getTime() - cur * 60000));
+  const vt = s.timer && voci.find(v => v.f.id === s.timer.id);
+  if (vt) t0 = new Date(s.timer.inizio - vt.start * 60000);
   return { voci, totale: cur, t0 };
 }
 
@@ -434,6 +459,28 @@ function creaIcs(r, s) {
   return righe.join("\r\n");
 }
 
+/* ---------- timer: suono e schermo ---------- */
+let tickTimer = null, audioCtx = null, wakeLock = null;
+function fmtOrologio(ms) { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60, p = n => String(n).padStart(2, "0"); return h ? `${h}:${p(m)}:${p(x)}` : `${p(m)}:${p(x)}`; }
+function sbloccaAudio() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {} }
+function suona() {
+  try { navigator.vibrate && navigator.vibrate([300, 150, 300, 150, 300]); } catch (e) {}
+  if (!audioCtx) return;
+  try {
+    const t = audioCtx.currentTime;
+    [0, 0.35, 0.7].forEach(d => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(audioCtx.destination);
+      g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.4, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.28);
+      o.start(t + d); o.stop(t + d + 0.3);
+    });
+  } catch (e) {}
+  toast("Tempo scaduto");
+}
+async function tieniSchermo() { try { if (!wakeLock && navigator.wakeLock && document.visibilityState === "visible") { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch (e) {} }
+function rilasciaSchermo() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#cronometro")) tieniSchermo(); });
+
 /* ---------- barra ---------- */
 function barra(indietro, titolino = "") {
   $("#barra").innerHTML = indietro
@@ -497,6 +544,8 @@ function vistaRicetta(id) {
   $("#titolino").textContent = r.titolo;
 
   const pl = n => (Math.abs(n - 1) < 1e-9 ? r.resa.nome : r.resa.nome_plurale);
+  const rigaIng = g => `<tr><td class="n">${esc(g.nome)}<span class="variata" data-variata="${esc(g.id)}"></span></td>
+        <td class="q">${g.unita === "q.b." ? `<span class="qb">q.b.</span><span class="u"></span>` : `<input class="qta" data-ing="${esc(g.id)}" inputmode="decimal" autocomplete="off" aria-label="${esc(g.nome)}"><span class="u">${esc(g.unita)}</span>`}</td></tr>`;
   $("#app").innerHTML = `
     <h1>${esc(r.titolo)}</h1>
     ${r.autore ? `<p class="autore">${esc(r.autore)}</p>` : ""}
@@ -535,9 +584,9 @@ function vistaRicetta(id) {
     </div>` : ""}
     <div id="notevar"></div>
     <table class="ingr"><tbody>
-      ${r.ingredienti.map(g => `<tr><td class="n">${esc(g.nome)}<span class="variata" data-variata="${esc(g.id)}"></span></td>
-        <td class="q"><input class="qta" data-ing="${esc(g.id)}" inputmode="decimal" autocomplete="off" aria-label="${esc(g.nome)}"><span class="u">${esc(g.unita)}</span></td></tr>`).join("")}
+      ${r.ingredienti.filter(g => !g.gruppo).map(rigaIng).join("")}
       <tr class="tot"><td>Totale impasto</td><td class="q"><span class="val" id="totale"></span><span class="u">g</span></td></tr>
+      ${[...new Set(r.ingredienti.filter(g => g.gruppo).map(g => g.gruppo))].map(gr => `<tr class="gruppo"><td colspan="2">${esc(gr)}</td></tr>` + r.ingredienti.filter(g => g.gruppo === gr).map(rigaIng).join("")).join("")}
     </tbody></table>
     <p class="aiuto">Modifica una quantità qualsiasi: tutte le altre si adeguano.</p>
 
@@ -555,7 +604,9 @@ function vistaRicetta(id) {
     <div class="azioni">
       <button class="btn" id="calendario">Aggiungi al Calendario</button>
       <button class="btn" id="ripristina">Ripristina tempi</button>
+      <button class="btn" id="ricomincia">Ricomincia</button>
     </div>
+    <p class="aiuto">Spunta le fasi fatte. "Avvia timer" fa partire il conto alla rovescia della fase e ricalcola da quel momento gli orari di quelle successive.</p>
 
     ${r.note ? `<h2>Note</h2><div class="note"><p>${esc(r.note)}</p></div>` : ""}
 
@@ -573,8 +624,8 @@ function vistaRicetta(id) {
     $("#lblpezzi").textContent = `Numero di ${r.resa.nome_plurale}`;
     let tot = 0;
     r.ingredienti.forEach(g => {
-      const q = m[g.id] * f; if (g.unita === "g") tot += q;
-      const el = $(`[data-ing="${CSS.escape(g.id)}"]`); if (el !== attivo) el.value = fmtQta(q);
+      const q = m[g.id] * f; if (g.unita === "g" && !g.gruppo) tot += q;
+      const el = $(`[data-ing="${CSS.escape(g.id)}"]`); if (el && el !== attivo) el.value = fmtQta(q);
       $(`[data-variata="${CSS.escape(g.id)}"]`).textContent = m[g.id] !== g.qta ? "variante" : "";
     });
     $("#totale").textContent = fmtQta(tot);
@@ -589,17 +640,21 @@ function vistaRicetta(id) {
     const etichetta = d => { const g = d.toDateString(); if (g === ultimoGiorno) return ""; ultimoGiorno = g; return `<span class="giorno">${esc(giornoDi(d))}</span>`; };
     const fine = new Date(t0.getTime() + totale * 60000);
     $("#totaletempi").textContent = `Durata complessiva ${fmtDurata(totale)}`;
+    const corrente = r.fasi.find(f => !s.fatte.includes(f.id));
     $("#linea").innerHTML = voci.map(v => {
       const a = new Date(t0.getTime() + v.start * 60000);
       const cambiata = s.durate[v.f.id] != null && s.durate[v.f.id] !== durataPredef(r, s, v.f);
-      return `<li class="fase"><div class="ora">${esc(ora(a))}${etichetta(a)}</div>
-        <div><div class="nome">${esc(v.f.nome)}</div>
+      const fatta = s.fatte.includes(v.f.id), attiva = s.timer && s.timer.id === v.f.id;
+      return `<li class="fase${fatta ? " fatta" : ""}${!fatta && v.f === corrente ? " corrente" : ""}"><div class="ora">${esc(ora(a))}${etichetta(a)}</div>
+        <div><div class="titfase"><button class="spunta-fase" data-fatta="${esc(v.f.id)}" aria-pressed="${fatta}" aria-label="${fatta ? "Segna come da fare" : "Segna come fatta"}: ${esc(v.f.nome)}">${fatta ? "✓" : ""}</button><div class="nome">${esc(v.f.nome)}</div></div>
           <div class="meta">
             <div class="dur"><button data-dmeno="${esc(v.f.id)}" aria-label="Meno 15 minuti">−</button><input data-dur="${esc(v.f.id)}" inputmode="numeric" value="${v.d}" aria-label="Durata in minuti di ${esc(v.f.nome)}"><span class="u">min</span><button data-dpiu="${esc(v.f.id)}" aria-label="Più 15 minuti">+</button></div>
             <span class="durtxt">${fmtDurata(v.d)}</span>${cambiata ? `<span class="modif">modificato</span>` : ""}
           </div>
           ${v.f.sovrapponi_min ? `<div class="sovr">Parte ${fmtDurata(v.f.sovrapponi_min)} prima della fine della fase precedente</div>` : ""}
           ${v.f.nota ? `<p class="nota">${esc(v.f.nota)}</p>` : ""}
+          ${!fatta && !attiva && (v.f === corrente || !s.timer) && v.d > 0 ? `<button class="btn piccolo${v.f === corrente ? " prim" : ""} avvia" data-avvia="${esc(v.f.id)}">Avvia timer</button>` : ""}
+          ${attiva ? `<p class="sovr">Timer in corso</p>` : ""}
         </div></li>`;
     }).join("") + `<li class="fase fine"><div class="ora">${esc(ora(fine))}${etichetta(fine)}</div><div><div class="nome">${r.resa.nome === "pane" ? "Pane pronto" : "Fine"}</div></div></li>`;
   };
@@ -671,8 +726,54 @@ function vistaRicetta(id) {
 
   const linea = $("#linea");
   const impostaDurata = (id, m) => { s.durate[id] = Math.max(0, Math.round(m)); salva(); aggiornaTempi(); };
+  const segnaFatta = (id, si) => {
+    s.fatte = si ? [...new Set([...s.fatte, id])] : s.fatte.filter(x => x !== id);
+    if (si && s.timer && s.timer.id === id) fermaTimer(true);
+    salva(); aggiornaTempi(); mostraTimer();
+  };
+  const fermaTimer = (conserva) => {
+    if (conserva && s.timer) { const t0 = pianifica(r, s).t0; s.ancora = "inizio"; s.orario = locale(t0); const o = $("#orario"); if (o) o.value = s.orario; }
+    s.timer = null; salva();
+  };
+  const avvia = id => {
+    sbloccaAudio();
+    s.timer = { id, inizio: Date.now(), suonato: false };
+    s.fatte = s.fatte.filter(x => x !== id);
+    salva(); aggiornaTempi(); mostraTimer();
+  };
+  const mostraTimer = () => {
+    clearInterval(tickTimer); tickTimer = null;
+    let bar = $("#cronometro");
+    if (!s.timer) { if (bar) bar.remove(); document.body.classList.remove("con-timer"); rilasciaSchermo(); return; }
+    const f = r.fasi.find(x => x.id === s.timer.id);
+    if (!bar) { bar = document.createElement("div"); bar.id = "cronometro"; bar.className = "cronometro"; document.body.appendChild(bar); }
+    document.body.classList.add("con-timer");
+    const i = r.fasi.indexOf(f), prossima = r.fasi.slice(i + 1).find(x => !s.fatte.includes(x.id));
+    bar.innerHTML = `<div class="dentro"><div class="info"><div class="cf">${esc(f.nome)}</div>${prossima ? `<div class="cf">Con "Fatto" parte: ${esc(prossima.nome)}</div>` : ""}<div class="tempo" id="cr-tempo" aria-live="off"></div></div>
+      <button class="btn prim" id="cr-fatto">Fatto</button><button class="btn" id="cr-stop" aria-label="Ferma il timer">Ferma</button></div>`;
+    $("#cr-fatto").onclick = () => {
+      sbloccaAudio();
+      s.fatte = [...new Set([...s.fatte, f.id])]; s.timer = null;
+      if (prossima) s.timer = { id: prossima.id, inizio: Date.now(), suonato: false };
+      salva(); aggiornaTempi(); mostraTimer();
+      if (!prossima) toast("Tutte le fasi sono fatte");
+    };
+    $("#cr-stop").onclick = () => { fermaTimer(true); aggiornaTempi(); mostraTimer(); };
+    const tick = () => {
+      if (!s.timer || !$("#cr-tempo")) { clearInterval(tickTimer); return; }
+      const rest = s.timer.inizio + durata(r, s, f) * 60000 - Date.now();
+      const scad = rest <= 0;
+      bar.classList.toggle("scaduto", scad);
+      $("#cr-tempo").textContent = (scad ? "+" : "") + fmtOrologio(Math.abs(rest));
+      if (scad && !s.timer.suonato) { s.timer.suonato = true; salva(); suona(); }
+    };
+    tick(); tickTimer = setInterval(tick, 1000);
+    tieniSchermo();
+  };
   linea.addEventListener("click", e => {
     const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.fatta) { segnaFatta(t.dataset.fatta, !s.fatte.includes(t.dataset.fatta)); return; }
+    if (t.dataset.avvia) { avvia(t.dataset.avvia); return; }
     const f = r.fasi.find(x => x.id === (t.dataset.dmeno || t.dataset.dpiu)); if (!f) return;
     impostaDurata(f.id, durata(r, s, f) + (t.dataset.dpiu ? 15 : -15));
   });
@@ -681,6 +782,10 @@ function vistaRicetta(id) {
     const n = numero(e.target.value); if (n >= 0) impostaDurata(id, n); else aggiornaTempi();
   });
   $("#ripristina").onclick = () => { s.durate = {}; salva(); aggiornaTempi(); toast("Tempi ripristinati"); };
+  $("#ricomincia").onclick = () => {
+    if ((s.fatte.length || s.timer) && !confirm("Togliere tutte le spunte e fermare il timer?")) return;
+    s.fatte = []; s.timer = null; salva(); aggiornaTempi(); mostraTimer(); toast("Pronto per una nuova preparazione");
+  };
   $("#calendario").onclick = () => {
     const testo = creaIcs(r, s);
     scarica(new Blob([testo], { type: "text/calendar" }), slug(r.titolo) + ".ics");
@@ -702,10 +807,11 @@ function vistaRicetta(id) {
 
   aggiornaDosi(null);
   aggiornaTempi();
+  mostraTimer();
 }
 
 /* ---------- editor ---------- */
-const UNITA = ["g", "ml", "pz", "cucchiaini"];
+const UNITA = ["g", "ml", "pz", "cucchiaini", "q.b."];
 function vistaEditor(modo, id) {
   let b;
   if (modo === "nuova") {
@@ -875,7 +981,7 @@ async function vistaImporta(codice) {
     ${r.autore ? `<p class="autore">${esc(r.autore)}</p>` : ""}
     ${r.descrizione ? `<p class="desc">${esc(r.descrizione)}</p>` : ""}
     <p class="aiuto">Dosi per ${esc(resa)}. ${r.fasi.length} fasi, durata complessiva ${fmtDurata(tot)}.</p>
-    <table class="ingr"><tbody>${r.ingredienti.map(g => `<tr><td class="n">${esc(g.nome)}</td><td class="q"><span class="val">${fmtQta(g.qta * f)}</span><span class="u">${esc(g.unita)}</span></td></tr>`).join("")}</tbody></table>
+    <table class="ingr"><tbody>${r.ingredienti.map(g => `<tr><td class="n">${esc(g.nome)}</td><td class="q">${g.unita === "q.b." ? `<span class="u">q.b.</span>` : `<span class="val">${fmtQta(g.qta * f)}</span><span class="u">${esc(g.unita)}</span>`}</td></tr>`).join("")}</tbody></table>
     <div class="azioni"><button class="btn prim" id="aggiungi">Aggiungi al ricettario</button></div>
     ${inSafari ? `<div class="backup">
       <p>Hai il Ricettario sulla schermata Home? Questa pagina si è aperta in Safari, che tiene le ricette separate dall'app. Tocca "Copia per l'app", poi apri il Ricettario e tocca "Incolla link".</p>
@@ -896,6 +1002,8 @@ function instrada() {
   const h = decodeURIComponent(location.hash.slice(1) || "/");
   const parti = h.split("/").filter(Boolean);
   scrollTo(0, 0);
+  clearInterval(tickTimer); tickTimer = null;
+  const cr = $("#cronometro"); if (cr) cr.remove(); document.body.classList.remove("con-timer"); rilasciaSchermo();
   const app = $("#app"); app.oninput = app.onchange = app.onclick = null;
   if (parti[0] === "r" && parti[1]) vistaRicetta(parti[1]);
   else if (parti[0] === "importa" && parti[1]) vistaImporta(parti[1]);
